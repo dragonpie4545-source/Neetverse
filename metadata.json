@@ -1,0 +1,8 @@
+{
+  "name": "Remix NEETVERSE",
+  "description": "AI-powered NEET UG preparation app with 180-minute mock test system, Hinglish/English AI tutor with image doubt solving, complete NCERT-aligned syllabus, question bank, study timer, revision centre, backlog manager, timetable, and performance analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student profile, NEET targets, preferences, and gamification stats.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "targetYear": { "type": "integer" },
+        "targetScore": { "type": "integer" },
+        "dailyGoalHours": { "type": "number" },
+        "preferredLanguage": { "type": "string", "enum": ["hinglish", "english"] },
+        "xp": { "type": "integer" },
+        "streakDays": { "type": "integer" },
+        "bestScore": { "type": "integer" },
+        "lastStudyDateKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "targetYear", "targetScore", "dailyGoalHours", "preferredLanguage", "xp", "streakDays", "bestScore", "createdAt", "updatedAt"]
+    },
+    "ChapterProgress": {
+      "title": "ChapterProgress",
+      "description": "Per-chapter progress, lecture tracking, notes, NCERT checklist, and revision state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "chapterId": { "type": "string" },
+        "subject": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "lecturesDone": { "type": "integer" },
+        "lecturesTotal": { "type": "integer" },
+        "notes": { "type": "string" },
+        "revisionStage": { "type": "integer" },
+        "ncertChecks": { "type": "array" },
+        "difficulty": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "chapterId", "subject", "completed", "lecturesDone", "lecturesTotal", "revisionStage", "createdAt", "updatedAt"]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "Timed study session log for stopwatch or Pomodoro tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subject": { "type": "string" },
+        "mode": { "type": "string", "enum": ["stopwatch", "pomodoro"] },
+        "sessionType": { "type": "string", "enum": ["lecture", "self_study"] },
+        "durationSeconds": { "type": "integer" },
+        "dateKey": { "type": "string" },
+        "chapterId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subject", "mode", "sessionType", "durationSeconds", "dateKey", "createdAt"]
+    },
+    "MockAttempt": {
+      "title": "MockAttempt",
+      "description": "Submitted NEET mock test attempt and performance breakdown.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "testTitle": { "type": "string" },
+        "testType": { "type": "string", "enum": ["full", "subject", "chapter", "custom"] },
+        "markCorrect": { "type": "integer" },
+        "markWrong": { "type": "integer" },
+        "totalScore": { "type": "integer" },
+        "maxScore": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "incorrectCount": { "type": "integer" },
+        "unattemptedCount": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "totalTimeSpentSeconds": { "type": "integer" },
+        "subjectScores": { "type": "object" },
+        "weakChapters": { "type": "array" },
+        "wrongQuestionIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "testTitle", "testType", "markCorrect", "markWrong", "totalScore", "maxScore", "correctCount", "incorrectCount", "unattemptedCount", "durationSeconds", "totalTimeSpentSeconds", "createdAt"]
+    },
+    "QuestionState": {
+      "title": "QuestionState",
+      "description": "Bookmark and mistake notebook state for a practice question.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "questionId": { "type": "string" },
+        "subject": { "type": "string" },
+        "chapterId": { "type": "string" },
+        "bookmarked": { "type": "boolean" },
+        "inMistakeNotebook": { "type": "boolean" },
+        "lastAttemptCorrect": { "type": "boolean" },
+        "attemptCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "questionId", "subject", "chapterId", "bookmarked", "inMistakeNotebook", "attemptCount", "createdAt", "updatedAt"]
+    },
+    "Flashcard": {
+      "title": "Flashcard",
+      "description": "Spaced-repetition flashcard synced offline-first.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "front": { "type": "string" },
+        "back": { "type": "string" },
+        "subject": { "type": "string" },
+        "chapterId": { "type": "string" },
+        "easeFactor": { "type": "number" },
+        "intervalDays": { "type": "integer" },
+        "reps": { "type": "integer" },
+        "nextReviewEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "front", "back", "subject", "easeFactor", "intervalDays", "reps", "nextReviewEpochMs", "createdAt", "updatedAt"]
+    },
+    "BacklogItem": {
+      "title": "BacklogItem",
+      "description": "Pending lecture, incomplete chapter, or assignment backlog entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "itemType": { "type": "string", "enum": ["lecture", "chapter", "assignment"] },
+        "priority": { "type": "string", "enum": ["high", "medium", "low"] },
+        "targetDateKey": { "type": "string" },
+        "done": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "subject", "itemType", "priority", "targetDateKey", "done", "createdAt", "updatedAt"]
+    },
+    "PlannerTask": {
+      "title": "PlannerTask",
+      "description": "Daily timetable entry supporting rescheduling of missed tasks.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["school", "coaching", "self_study", "homework", "revision", "mock", "break", "sleep"] },
+        "subject": { "type": "string" },
+        "startTimeLabel": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "dateKey": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "done", "missed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "startTimeLabel", "durationMinutes", "dateKey", "status", "createdAt", "updatedAt"]
+    },
+    "NcertNoteDoc": {
+      "title": "NcertNoteDoc",
+      "description": "Personal NCERT library entry with user-picked PDF URI, notes, highlights, and bookmarks.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "classLevel": { "type": "string", "enum": ["11", "12"] },
+        "subject": { "type": "string" },
+        "title": { "type": "string" },
+        "localUri": { "type": "string" },
+        "personalNotes": { "type": "string" },
+        "highlights": { "type": "string" },
+        "bookmarked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "classLevel", "subject", "title", "bookmarked", "createdAt", "updatedAt"]
+    },
+    "AiMessage": {
+      "title": "AiMessage",
+      "description": "Persisted AI Tutor message history.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "mode": { "type": "string" },
+        "language": { "type": "string" },
+        "text": { "type": "string" },
+        "hasImage": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "mode", "language", "text", "hasImage", "createdAt"]
+    },
+    "UserSubscription": {
+      "title": "UserSubscription",
+      "description": "Server-verified membership state. Client read-only; writes strictly performed by trusted backend after payment verification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "tier": { "type": "string", "enum": ["free", "plus", "pro"] },
+        "billingCycle": { "type": "string", "enum": ["monthly", "yearly"] },
+        "status": { "type": "string", "enum": ["active", "expired", "canceled", "pending_verification"] },
+        "verifiedPayment": { "type": "boolean" },
+        "paymentProvider": { "type": "string" },
+        "paymentRefId": { "type": "string" },
+        "startedAtEpochMs": { "type": "integer" },
+        "expiresAtEpochMs": { "type": "integer" },
+        "autoRenew": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "tier", "billingCycle", "status", "verifiedPayment", "expiresAtEpochMs", "updatedAt"]
+    },
+    "BookLibraryItem": {
+      "title": "BookLibraryItem",
+      "description": "Student's personal or permitted Smart Book Pass digital book entry with SAF PDF URI and reading progress.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "subject": { "type": "string" },
+        "subCategory": { "type": "string" },
+        "classLevel": { "type": "string", "enum": ["11", "12"] },
+        "localUri": { "type": "string" },
+        "totalPages": { "type": "integer" },
+        "lastPage": { "type": "integer" },
+        "favorite": { "type": "boolean" },
+        "readingSeconds": { "type": "integer" },
+        "lastOpenedEpochMs": { "type": "integer" },
+        "accessTier": { "type": "string", "enum": ["free", "plus", "pro"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "subject", "classLevel", "totalPages", "lastPage", "favorite", "readingSeconds", "lastOpenedEpochMs", "accessTier", "createdAt", "updatedAt"]
+    },
+    "BookAnnotation": {
+      "title": "BookAnnotation",
+      "description": "Persistent highlight, underline, strikethrough, note, sticky note, bookmark, or ink drawing stroke on a book page.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "bookId": { "type": "string" },
+        "subject": { "type": "string" },
+        "chapterTitle": { "type": "string" },
+        "pageNumber": { "type": "integer" },
+        "kind": { "type": "string", "enum": ["highlight", "underline", "strikethrough", "note", "sticky", "bookmark", "drawing"] },
+        "colorName": { "type": "string", "enum": ["yellow", "green", "pink", "blue", "orange"] },
+        "excerpt": { "type": "string" },
+        "noteText": { "type": "string" },
+        "strokeDataJson": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "bookId", "subject", "pageNumber", "kind", "colorName", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile and NEET preparation targets."
+    },
+    "/users/{userId}/chapters/{chapterId}": {
+      "schema": { "$ref": "#/entities/ChapterProgress" },
+      "description": "Chapter completion, lecture progress, notes, and revision state."
+    },
+    "/users/{userId}/studySessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudySession" },
+      "description": "Study timer sessions."
+    },
+    "/users/{userId}/mockAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/MockAttempt" },
+      "description": "Submitted NEET mock test attempts."
+    },
+    "/users/{userId}/questionStates/{questionId}": {
+      "schema": { "$ref": "#/entities/QuestionState" },
+      "description": "Question bookmarks and mistake notebook entries."
+    },
+    "/users/{userId}/flashcards/{cardId}": {
+      "schema": { "$ref": "#/entities/Flashcard" },
+      "description": "Spaced-repetition flashcards."
+    },
+    "/users/{userId}/backlogs/{backlogId}": {
+      "schema": { "$ref": "#/entities/BacklogItem" },
+      "description": "Pending lecture/chapter/assignment backlog items."
+    },
+    "/users/{userId}/plannerTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/PlannerTask" },
+      "description": "Daily planner timetable tasks."
+    },
+    "/users/{userId}/ncertDocs/{docId}": {
+      "schema": { "$ref": "#/entities/NcertNoteDoc" },
+      "description": "Personal NCERT library entries and SAF PDF links."
+    },
+    "/users/{userId}/aiMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/AiMessage" },
+      "description": "AI Tutor conversation history."
+    },
+    "/users/{userId}/subscriptions/{subId}": {
+      "schema": { "$ref": "#/entities/UserSubscription" },
+      "description": "Server-verified user membership status and expiry (read-only for client)."
+    },
+    "/users/{userId}/bookLibrary/{bookId}": {
+      "schema": { "$ref": "#/entities/BookLibraryItem" },
+      "description": "Smart Book Pass library entries and reading progress."
+    },
+    "/users/{userId}/bookAnnotations/{annotationId}": {
+      "schema": { "$ref": "#/entities/BookAnnotation" },
+      "description": "Persistent highlights, notes, bookmarks, and page ink drawings."
+    }
+  }
+}
